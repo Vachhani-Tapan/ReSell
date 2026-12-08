@@ -1,0 +1,88 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1280" height="1280"
+     viewBox="0 0 1280 1280">
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F1F1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="1280" fill="url(#bg)"/>
+
+  <!-- Circular arrows -->
+  <g fill="none"
+     stroke="#78B397"
+     stroke-width="54"
+     stroke-linecap="round">
+
+    <path d="M 357 850
+             C 225 690, 240 470, 390 335
+             C 525 213, 735 215, 855 315"/>
+
+    <path d="M 922 397
+             C 1035 575, 990 790, 850 905
+             C 705 1025, 490 1010, 365 900"/>
+  </g>
+
+  <!-- Top-right arrowhead -->
+  <path d="M 850 310
+           L 870 305
+           Q 891 291 897 319
+           L 912 387
+           Q 918 408 894 402
+           L 826 385
+           Q 801 378 819 359
+           Z"
+        fill="#78B397"/>
+
+  <!-- Bottom-left arrowhead -->
+  <path d="M 365 900
+           L 345 920
+           Q 325 938 318 912
+           L 337 851
+           Q 344 827 365 839
+           L 427 864
+           Q 450 874 430 891
+           Z"
+        fill="#78B397"/>
+
+  <!-- Shopping bag handle -->
+  <path d="M 562 550
+           C 570 480, 590 435, 625 435
+           C 660 435, 681 480, 690 550"
+        fill="none"
+        stroke="#929091"
+        stroke-width="24"
+        stroke-linecap="round"/>
+
+  <!-- Shopping bag body -->
+  <path d="M 508 535
+           Q 483 535 481 560
+           L 456 790
+           Q 453 818 480 818
+           L 770 818
+           Q 796 818 793 790
+           L 768 560
+           Q 766 535 741 535
+           Z"
+        fill="#C8C6C7"
+        stroke="#929091"
+        stroke-width="26"
+        stroke-linejoin="round"/>
+
+  <!-- Bag handle attachments -->
+  <path d="M 562 550 L 562 574"
+        stroke="#929091"
+        stroke-width="25"
+        stroke-linecap="round"/>
+
+  <path d="M 689 550 L 689 574"
+        stroke="#929091"
+        stroke-width="25"
+        stroke-linecap="round"/>
+
+</svg>
