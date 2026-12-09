@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import NavbarAuth from "./NavbarAuth";
 
@@ -37,7 +38,9 @@ export default function Navbar() {
 
         {/* Auth & Add Listing */}
         <div className="flex items-center gap-4">
-          <NavbarAuth />
+          <Suspense fallback={<div className="w-20 h-8" />}>
+            <NavbarAuth />
+          </Suspense>
 
           <Link
             href="/add-listing"
