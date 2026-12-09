@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import ImageUploadInput from "@/components/ImageUploadInput";
 
-export default function EditListingPage() {
+function EditListingContent() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const id = params?.id;
@@ -113,24 +113,11 @@ export default function EditListingPage() {
     }
   }
 
-  return (
-    <>
-      <Navbar />
-      <main className="min-h-[calc(100vh-73px)] bg-[#F7F8F5] px-6 py-12">
-        <div className="max-w-3xl mx-auto">
-          <Link href="/dashboard" className="text-[#315C50] hover:underline">
-            ← Back to Dashboard
-          </Link>
-
-          <h1 className="text-3xl font-bold text-[#202522] mt-6 mb-8">
-            Edit Listing
-          </h1>
-
-          {loading ? (
-            <div className="bg-white border border-gray-200 rounded-xl p-8 text-gray-500">
-              Loading listing...
-            </div>
-          ) : (
+  return loading ? (
+    <div className="bg-white border border-gray-200 rounded-xl p-8 text-gray-500">
+      Loading listing...
+    </div>
+  ) : (
             <form
               onSubmit={handleSubmit}
               className="bg-white rounded-xl border border-gray-200 p-8 space-y-6"
@@ -278,9 +265,34 @@ export default function EditListingPage() {
                 >
                   Cancel
                 </Link>
+      </div>
+    </form>
+  );
+}
+
+export default function EditListingPage() {
+  return (
+    <>
+      <Navbar />
+      <main className="min-h-[calc(100vh-73px)] bg-[#F7F8F5] px-6 py-12">
+        <div className="max-w-3xl mx-auto">
+          <Link href="/dashboard" className="text-[#315C50] hover:underline">
+            ← Back to Dashboard
+          </Link>
+
+          <h1 className="text-3xl font-bold text-[#202522] mt-6 mb-8">
+            Edit Listing
+          </h1>
+
+          <Suspense
+            fallback={
+              <div className="bg-white border border-gray-200 rounded-xl p-8 text-gray-500">
+                Loading listing...
               </div>
-            </form>
-          )}
+            }
+          >
+            <EditListingContent />
+          </Suspense>
         </div>
       </main>
     </>
